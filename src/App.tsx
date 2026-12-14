@@ -2,13 +2,13 @@ import { useState } from 'react'
 import {
   ArrowDown,
   ArrowUpRight,
-  Boxes,
   Download,
   ExternalLink,
   FolderGit2,
   Mail,
-  ServerCog,
-  Workflow,
+  Rocket,
+  ShieldCheck,
+  Zap,
 } from 'lucide-react'
 
 import { ProjectCard } from './components/ProjectCard'
@@ -31,7 +31,7 @@ const contactIcons = {
   GitHub: FolderGit2,
 }
 
-const capabilityIcons = [Boxes, ServerCog, Workflow]
+const capabilityIcons = [Zap, Rocket, ShieldCheck]
 
 function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
@@ -44,7 +44,7 @@ function App() {
             KJ<span className="text-primary">.</span>
           </a>
           <div className="flex items-center gap-1 sm:gap-3">
-            <a href="#expertise" className="nav-link hidden sm:inline-flex">Expertise</a>
+            <a href="#expertise" className="nav-link hidden sm:inline-flex">How I help</a>
             <a href="#experience" className="nav-link hidden md:inline-flex">Experience</a>
             <a href="#work" className="nav-link">Work</a>
             <a href={resumeHref} download className="nav-resume">
@@ -59,16 +59,19 @@ function App() {
         <section className="hero-grid relative overflow-hidden border-b border-base-300">
           <div className="mx-auto grid min-h-[calc(88svh-4rem)] max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.25fr_0.75fr] lg:px-8 lg:py-20">
             <div className="hero-copy max-w-3xl">
-              <p className="section-kicker">Senior Fullstack Developer · Indonesia</p>
+              <p className="section-kicker">Senior Fullstack Engineer · Certified Scrum Master · Indonesia</p>
               <h1 className="font-display mt-6 text-5xl font-semibold leading-[0.96] tracking-normal text-base-content sm:text-7xl lg:text-[5.6rem]">
                 Kevin Juliandito
               </h1>
               <p className="mt-7 max-w-2xl text-xl leading-8 text-base-content/75 sm:text-2xl sm:leading-9">
-                I design and build reliable software products and platforms, spanning user-facing features, backend architecture, deployment infrastructure, CI/CD, and observability.
+                A proactive engineer who builds reliable, maintainable software and takes ownership of the business outcomes it drives.
+              </p>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-base-content/65">
+                For 5+ years I&apos;ve designed, shipped, and scaled production systems across HR &amp; payroll, finance, data analytics, manufacturing, and education. I continuously look for what can be improved, deliver practical solutions, and leave behind clean architecture and clear documentation, so the software stays dependable and easy to evolve long after launch.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#work" className="primary-action">
-                  View selected work <ArrowDown size={16} aria-hidden="true" />
+                  See the impact <ArrowDown size={16} aria-hidden="true" />
                 </a>
                 <a href={resumeHref} download className="secondary-action">
                   <Download size={16} aria-hidden="true" /> Download resume
@@ -113,9 +116,9 @@ function App() {
 
         <SectionWrapper
           id="expertise"
-          eyebrow="Fullstack, beyond the feature"
-          title="Engineering across product and production."
-          description="My strongest work connects user-facing product decisions with durable backend and delivery systems."
+          eyebrow="How I help"
+          title="Software that moves the business forward."
+          description="I pair fullstack engineering with Agile delivery to solve operational problems end to end, from understanding the need to keeping the solution running."
         >
           <div className="grid border-y border-base-300 md:grid-cols-3 md:divide-x md:divide-base-300">
             {capabilities.map((capability, index) => {
@@ -139,8 +142,8 @@ function App() {
         <SectionWrapper
           id="experience"
           eyebrow="Experience"
-          title="From feature delivery to systems ownership."
-          description="A compact view of the roles that shaped how I build, deploy, and improve production software."
+          title="Impact across five industries."
+          description="Roles where I turned business requirements into dependable production software."
           tone="surface"
         >
           <div className="border-t border-base-300">
@@ -169,13 +172,13 @@ function App() {
 
         <SectionWrapper
           id="work"
-          eyebrow="Selected work"
-          title="Systems built for real constraints."
-          description="Product case studies spanning data intelligence, ERP, learning platforms, and reporting automation."
+          eyebrow="Case studies"
+          title="Real business problems, solved end to end."
+          description="From data intelligence to finance reporting: the problem, what I built, and what it changed."
         >
-          <div className="grid gap-5 lg:grid-cols-2">
-            {projects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} featured={index === 0} onSelect={setSelectedProject} />
+          <div className="grid gap-5 md:grid-cols-2">
+            {projects.map((project) => (
+              <ProjectCard key={project.id} project={project} onSelect={setSelectedProject} />
             ))}
           </div>
         </SectionWrapper>
@@ -183,9 +186,9 @@ function App() {
         <section id="contact" className="border-t border-base-300 bg-base-content text-base-100">
           <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 md:grid-cols-[1fr_auto] md:items-end lg:px-8 lg:py-20">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-base-100/55">Let&apos;s build something durable</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-base-100/55">Let&apos;s talk</p>
               <h2 className="font-display mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-normal sm:text-5xl">
-                Looking for a fullstack engineer who stays for production?
+                Need an engineer who turns business problems into reliable software?
               </h2>
             </div>
             <a href="mailto:sjuliandito@gmail.com" className="contact-action">
@@ -198,7 +201,7 @@ function App() {
       <footer className="border-t border-base-100/10 bg-base-content text-base-100/55">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>Kevin Juliandito Suhartono</p>
-          <p>Fullstack engineering · Platform delivery · Indonesia</p>
+          <p>Process automation · Reliable delivery · Indonesia</p>
         </div>
       </footer>
 

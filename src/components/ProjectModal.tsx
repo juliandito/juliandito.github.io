@@ -87,7 +87,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
 
           <div className="mb-8 max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{project.scope} · {project.role}</p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="scope-badge" data-scope={project.scope}>{project.scope}</span>
+              <span className="text-sm font-medium text-base-content/60">{project.role}</span>
+            </div>
             <h3 id="project-modal-title" className="font-display mt-4 text-3xl font-semibold leading-tight tracking-normal text-base-content sm:text-5xl">
               {project.title}
             </h3>
@@ -101,11 +104,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           <div className="mb-10 grid gap-8 border-y border-base-300 py-8 md:grid-cols-[1.4fr_0.6fr]">
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">The system</h4>
-              <p className="mt-4 text-base leading-8 text-base-content/75">{project.overview}</p>
+              <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">The challenge</h4>
+              <p className="mt-4 text-base leading-8 text-base-content/75">{project.challenge}</p>
             </div>
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Delivery highlights</h4>
+              <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Outcomes</h4>
               <ul className="mt-4 space-y-3">
                 {project.highlights.map((highlight) => (
                   <li key={highlight} className="tech-label">{highlight}</li>
@@ -114,11 +117,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
 
-          <div className="mb-10">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Technology</h4>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {project.tools.map((tool) => <Badge key={tool}>{tool}</Badge>)}
-            </div>
+          <div className="mb-10 max-w-3xl">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">The solution</h4>
+            <p className="mt-4 text-base leading-8 text-base-content/75">{project.overview}</p>
           </div>
 
           <div className="mb-10">
@@ -135,8 +136,15 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
 
+          <div className="mb-10">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Built with</h4>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {project.tools.map((tool) => <Badge key={tool}>{tool}</Badge>)}
+            </div>
+          </div>
+
           <div className="border-t border-base-300 pt-8">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Engineering lessons</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">What I learned</h4>
             <ul className="mt-5 grid gap-4 text-base-content/75 md:grid-cols-2">
               {project.takeaways.map((takeaway) => (
                 <li key={takeaway} className="flex gap-2">

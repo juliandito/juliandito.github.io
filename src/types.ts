@@ -28,6 +28,7 @@ export type Project = {
   id: string
   title: string
   summary: string
+  challenge: string
   overview: string
   scope: ProjectScope
   role: string
